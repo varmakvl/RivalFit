@@ -1,5 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { apply, initialState, localDay } from '@rivalfit/domain';
+import { apply, initialState, localDay, parseSavedState } from '@rivalfit/domain';
 import type { Command, State } from '@rivalfit/domain';
 
 const key = 'rivalfit-native-v1';
@@ -28,10 +28,7 @@ export async function load(): Promise<State> {
   if (connected) return request('/v1/state');
   const raw = await AsyncStorage.getItem(key);
   if (raw === null) return initialState();
-  const state = JSON.parse(raw) as State;
-  if (state?.version !== 1 || !Array.isArray(state.activities) || !Array.isArray(state.challenges)
-      || !Array.isArray(state.friends)) throw new Error('Saved data could not be opened.');
-  return state;
+  return parseSavedState(JSON.parse(raw));
 }
 
 export async function commit(state: State, command: Command) {

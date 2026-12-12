@@ -28,6 +28,26 @@ export type Command =
   | { kind: 'create'; name: string; type: Metric; target: number; durationDays: number; startDate: string; friendIds: string[] }
   | { kind: 'delete'; id: string };
 
+/** User-facing money and value disclosures, shared so tests can check the shipped wording. */
+export const disclosures = {
+  planPreview: 'Demo only. Plan selection is a local preview. No subscription purchase or payment is made.',
+  noCashValue: 'FitCoins and challenge points have no cash value. They cannot be staked or wagered, '
+    + 'used for coupons, transferred, redeemed or cashed out.',
+  fairPlayTitle: 'Fair play, real progress',
+  fairPlay: 'Manual, self-reported activity only. Rivals are simulated demo rivals. '
+    + 'Points are virtual and no real money is involved.',
+  pointsValue: 'Virtual points have no cash value.',
+  planSelected: 'Preview plan selected — no payment made.',
+} as const;
+
+/** Checks a parsed saved record and returns it unchanged when it is a valid version-1 State. */
+export function parseSavedState(value: unknown): State {
+  const state = value as State;
+  if (state?.version !== 1 || !Array.isArray(state.activities) || !Array.isArray(state.challenges)
+      || !Array.isArray(state.friends)) throw new Error('Saved data could not be opened.');
+  return state;
+}
+
 export function initialState(): State {
   return { version: 1, name: 'You', plan: 'free', friends: [
     { id: 'alex', name: 'Alex' }, { id: 'sam', name: 'Sam' },
