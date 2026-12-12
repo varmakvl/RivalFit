@@ -47,6 +47,8 @@ npm run bundle:android
 
 A day earns one virtual point when the target is met. The highest same-day step reading counts. Distances and sessions add up per day. Rival activity is attributed separately and ties share a rank. Monthly quotas count creation dates, with a start-date fallback for older challenge records.
 
+Money and value wording (plan preview, no cash value, fair play) is defined once in `packages/domain` and shared by the app and tests. See [docs/disclosures.md](docs/disclosures.md). Remaining prototype gaps are ranked in [docs/parity-gap-analysis.md](docs/parity-gap-analysis.md).
+
 | Path | Contents |
 | --- | --- |
 | `apps/mobile` | Expo Android app and optional API configuration |
