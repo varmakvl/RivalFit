@@ -3,9 +3,55 @@
   "provenance": {
     "commit": "c984ceeba6e8eaad6bb4bc0e81ff25cd40b5982c",
     "branch": "main",
-    "entry_count": 2
+    "entry_count": 4
   },
   "entries": [
+    {
+      "id": "02ce4b2e-5886-45ac-a0a4-237b57e2d16a",
+      "type": "knowledge",
+      "title": "Saved-state validation is parseSavedState in packages/domain",
+      "summary": "apps/mobile/src/storage.ts load() delegates the version-1 shape check to parseSavedState in packages/domain. It returns the parsed object unchanged and throws 'Saved data could not be opened.' when the version is not 1 or the activities, challenges or friends array is missing. Any future State migration belongs in parseSavedState.",
+      "symbols": [
+        "parseSavedState",
+        "load"
+      ],
+      "source_files": [
+        "packages/domain/src/index.ts",
+        "apps/mobile/src/storage.ts",
+        "packages/domain/src/disclosures.test.ts"
+      ],
+      "confidence": "CONFIRMED",
+      "updated_at": "2026-12-12T03:35:52.245Z",
+      "source_file_hashes": {
+        "apps/mobile/src/storage.ts": "05615e99ee00a61664ab6e87b443dfa89b897943",
+        "packages/domain/src/disclosures.test.ts": "3390c142fd990c97c40b1fffe7013d75848f04a0",
+        "packages/domain/src/index.ts": "40e38f431dc29ba4afce9b6489a1450d0a27b300"
+      }
+    },
+    {
+      "id": "03c50bd5-a30f-45e5-8e20-d97dbebeef96",
+      "type": "knowledge",
+      "title": "RivalFit disclosure copy lives in domain disclosures constant",
+      "summary": "User-facing money and value disclosures (plan preview, no cash value, fair play, points value, plan-selected notice) are one exported constant, disclosures, in packages/domain/src/index.ts. App.tsx renders them by key, and node:test files assert the wording and that App.tsx references every key.",
+      "symbols": [
+        "disclosures",
+        "choosePlan"
+      ],
+      "source_files": [
+        "packages/domain/src/index.ts",
+        "apps/mobile/App.tsx",
+        "packages/domain/src/disclosures.test.ts",
+        "apps/mobile/src/disclosures.test.ts"
+      ],
+      "confidence": "CONFIRMED",
+      "updated_at": "2026-12-12T03:35:52.331Z",
+      "source_file_hashes": {
+        "apps/mobile/App.tsx": "32e5c0c21f9fe6e46fa38618bf8e7ad8f4c62eff",
+        "apps/mobile/src/disclosures.test.ts": "5530707cb13044126f34c76c8410981be9a619af",
+        "packages/domain/src/disclosures.test.ts": "3390c142fd990c97c40b1fffe7013d75848f04a0",
+        "packages/domain/src/index.ts": "40e38f431dc29ba4afce9b6489a1450d0a27b300"
+      }
+    },
     {
       "id": "21873d0c-d80d-4e3a-8e1b-5ab1fa75e26a",
       "type": "knowledge",
