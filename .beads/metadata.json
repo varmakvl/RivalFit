@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "embedded",
+  "dolt_database": "RivalFit",
+  "project_id": "3b93513c-c04f-4ca1-a210-74fdf913cbb7"
+}

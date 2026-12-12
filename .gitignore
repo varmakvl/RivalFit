@@ -11,3 +11,8 @@ coverage/
 apps/api/data/
 apps/mobile/android/
 apps/mobile/ios/
+
+# Beads / Dolt files (added by bd init)
+.dolt/
+*.db
+.beads-credential-key
