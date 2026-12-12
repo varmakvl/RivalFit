@@ -13,7 +13,7 @@
     "android": "npm run android -w @rivalfit/mobile",
     "mobile": "npm start -w @rivalfit/mobile",
     "api": "npm start -w @rivalfit/api",
-    "test": "node --disable-warning=ExperimentalWarning --test packages/domain/src/scoring.test.ts apps/api/src/server.test.ts",
+    "test": "node --disable-warning=ExperimentalWarning --test packages/domain/src/scoring.test.ts packages/domain/src/disclosures.test.ts apps/mobile/src/disclosures.test.ts apps/api/src/server.test.ts",
     "typecheck": "npm run typecheck --workspaces",
     "bundle:android": "npm run bundle:android -w @rivalfit/mobile"
   },
