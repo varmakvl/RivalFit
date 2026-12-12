@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Alert, BackHandler, Pressable, ScrollView, StatusBar, Text, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
-import { amount, leaderboard, localDay, metrics, monthlyUsed, plans, score, status } from '@rivalfit/domain';
+import { amount, disclosures, leaderboard, localDay, metrics, monthlyUsed, plans, score, status } from '@rivalfit/domain';
 import type { Challenge, Command, Metric, Plan, State } from '@rivalfit/domain';
 import { Editor } from './src/Editor';
 import type { EditorKind } from './src/Editor';
@@ -24,6 +24,7 @@ function RivalFit() {
   const [editor, setEditor] = useState<{ kind: EditorKind; metric: Metric }>();
   const [error, setError] = useState('');
   const [today, setToday] = useState(localDay);
+  const [notice, setNotice] = useState('');
   const pending = useRef(false);
   const reload = useCallback(async () => {
     setError('');
@@ -35,6 +36,11 @@ function RivalFit() {
     const timer = setInterval(() => setToday(localDay()), 10000);
     return () => clearInterval(timer);
   }, []);
+  useEffect(() => {
+    if (!notice) return;
+    const timer = setTimeout(() => setNotice(''), 4000);
+    return () => clearTimeout(timer);
+  }, [notice]);
   useEffect(() => {
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
       if (detail) { setDetail(undefined); return true; }
@@ -60,6 +66,11 @@ function RivalFit() {
 
   function quickSave(command: Command) {
     void save(command).catch(error => Alert.alert('Could not save', error.message));
+  }
+
+  function choosePlan(plan: Plan) {
+    void save({ kind: 'plan', plan }).then(() => setNotice(disclosures.planSelected))
+      .catch(error => Alert.alert('Could not save', error.message));
   }
 
   function open(kind: EditorKind, metric: Metric = 'steps') { setEditor({ kind, metric }); }
@@ -115,7 +126,7 @@ function RivalFit() {
               <Text style={ui.muted}>{row.best} day best streak · {row.id === 'me' ? 'Self-reported' : 'Simulated'}</Text></View>
             <Text style={ui.heading}>{row.points} pts</Text>
           </View>)}</Card>
-        <Text style={ui.muted}>One virtual point for each day you meet the target. Tied scores share a rank.</Text>
+        <Text style={ui.muted}>One virtual point for each day you meet the target. Tied scores share a rank. {disclosures.pointsValue}</Text>
       </> : <>
         {tab === 'Home' && <>
           <Text style={ui.title}>Make progress.{'\n'}Beat your yesterday.</Text>
@@ -130,6 +141,7 @@ function RivalFit() {
           <View style={ui.row}><Text style={ui.heading}>Your challenges</Text><Button label="See all" onPress={() => go('Compete')} /></View>
           {active.length ? active.map(challenge => challengeCard(challenge, state)) :
             <Card><Text style={ui.muted}>Start a step, run or workout challenge.</Text><Button label="Start a challenge" onPress={() => open('create')} /></Card>}
+          <Card><Text style={ui.heading}>{disclosures.fairPlayTitle}</Text><Text style={ui.muted}>{disclosures.fairPlay}</Text></Card>
         </>}
         {tab === 'Compete' && <>
           <View style={ui.row}><Text style={ui.title}>Compete</Text><Button primary label="New challenge" onPress={() => open('create')} /></View>
@@ -164,12 +176,14 @@ function RivalFit() {
           </Card>
           <Insights state={state} today={today} />
           <Card><Text style={ui.heading}>Membership preview</Text>
-            <Text style={ui.muted}>Demo prices and allowances. FitCoins are cosmetic only.</Text>
+            <Text style={ui.muted}>{disclosures.planPreview}</Text>
+            <Text style={ui.muted}>{disclosures.noCashValue}</Text>
+            {!!notice && <Text style={ui.label} accessibilityLiveRegion="polite">{notice}</Text>}
             {(Object.keys(plans) as Plan[]).map(key => <View key={key} style={[ui.row, ui.divider]}>
               <View style={{ flex: 1 }}><Text style={ui.text}>{plans[key].label} · {plans[key].price}</Text>
-                <Text style={ui.muted}>{plans[key].limit} challenges/month · {plans[key].coins} FitCoins</Text></View>
+                <Text style={ui.muted}>{plans[key].limit} challenges/month · {plans[key].coins} cosmetic-only FitCoins/month</Text></View>
               <Button label={state.plan === key ? 'Selected' : 'Preview ' + plans[key].label}
-                selected={state.plan === key} onPress={() => quickSave({ kind: 'plan', plan: key })} />
+                selected={state.plan === key} onPress={() => choosePlan(key)} />
             </View>)}
           </Card>
         </>}
