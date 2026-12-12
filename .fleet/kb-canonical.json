@@ -1,0 +1,48 @@
+{
+  "version": 3,
+  "provenance": {
+    "commit": "c984ceeba6e8eaad6bb4bc0e81ff25cd40b5982c",
+    "branch": "main",
+    "entry_count": 2
+  },
+  "entries": [
+    {
+      "id": "21873d0c-d80d-4e3a-8e1b-5ab1fa75e26a",
+      "type": "knowledge",
+      "title": "Android leaderboard shares tie ranks; CloudCrane prototype does not",
+      "summary": "packages/domain leaderboard() gives tied players the same rank, which matches the reference rule 'Ties share rank'. The CloudCrane v10 prototype detail screen numbers ranks i+1, so ties get different ranks. Android is correct; do not copy the prototype here.",
+      "symbols": [
+        "leaderboard"
+      ],
+      "source_files": [
+        "packages/domain/src/index.ts",
+        "docs/cloudcrane-reference.md"
+      ],
+      "confidence": "CONFIRMED",
+      "updated_at": "2026-12-12T03:26:21.486Z",
+      "source_file_hashes": {
+        "docs/cloudcrane-reference.md": "10876583a0d3b954e920644ea6035c98a22511cb",
+        "packages/domain/src/index.ts": "8c5407bb5cb8ac927732f7b60bb8227a92eb3609"
+      }
+    },
+    {
+      "id": "5c970b4d-c873-4624-a97c-c7b41b817b42",
+      "type": "knowledge",
+      "title": "Android beta navigation renders at top, reference requires bottom nav",
+      "summary": "In apps/mobile/App.tsx the RivalFit component renders the five-tab bar View directly after the header row and before the ScrollView, so tabs sit at the top. The CloudCrane prototype and docs/cloudcrane-reference.md use a fixed bottom navigation.",
+      "symbols": [
+        "RivalFit"
+      ],
+      "source_files": [
+        "apps/mobile/App.tsx",
+        "docs/cloudcrane-reference.md"
+      ],
+      "confidence": "CONFIRMED",
+      "updated_at": "2026-12-12T03:26:21.578Z",
+      "source_file_hashes": {
+        "apps/mobile/App.tsx": "8e04090e668e54dcd6f0aafb98e97b647cde07c4",
+        "docs/cloudcrane-reference.md": "10876583a0d3b954e920644ea6035c98a22511cb"
+      }
+    }
+  ]
+}
