@@ -1,0 +1,13 @@
+node_modules/
+.expo/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite-*
+*.log
+apps/api/data/
+apps/mobile/android/
+apps/mobile/ios/

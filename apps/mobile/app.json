@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "RivalFit",
+    "slug": "rivalfit-beta",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#0b1015",
+    "android": {
+      "package": "com.rivalfit.beta"
+    }
+  }
+}
